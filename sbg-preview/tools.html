@@ -25,7 +25,7 @@ $('lookup').onsubmit=async e=>{
  if(!response.ok)throw Error()
  const items=(await response.json()).resultList.result
  box.textContent=items.length?'':'No results. Try another term.'
- for(const x of items){const row=add(box,'div','');row.className='box';add(row,'small',[x.journalTitle,x.pubYear].filter(Boolean).join(' · '));const a=add(add(row,'h3',''),'a',x.title||x.id);a.href='https://europepmc.org/article/'+encodeURIComponent(x.source)+'/'+encodeURIComponent(x.id);add(row,'p',x.authorString||'')}
+ for(const x of items){const row=add(box,'div','');row.className='box';add(row,'small',[x.journalTitle,x.pubYear].filter(Boolean).join(' · '));const a=add(add(row,'h3',''),'a',(x.title||x.id).replace(/<[^>]*>/g,''));a.href='https://europepmc.org/article/'+encodeURIComponent(x.source)+'/'+encodeURIComponent(x.id);add(row,'p',x.authorString||'')}
  }catch{box.textContent='Europe PMC did not respond. Use the PubMed link above.'}finally{button.disabled=false}
 }
 function show(data){
